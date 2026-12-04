@@ -1,0 +1,57 @@
+{
+  "name": "@wawjs/ai-client",
+  "version": "0.1.0",
+  "description": "The agent API client of the IT Kamianets AI Framework: HTTP, SSE events and the chat transcript model, in plain TypeScript for browsers, Electron and Node.js.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IT-Kamianets/ai-client.git"
+  },
+  "homepage": "https://ai.itkamianets.com/packages/ai-client",
+  "bugs": {
+    "url": "https://github.com/IT-Kamianets/ai-client/issues"
+  },
+  "keywords": [
+    "agent",
+    "ai",
+    "client",
+    "sse",
+    "itkamianets",
+    "ai-itkp"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/**/*.test.ts\"",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@wawjs/ai-api-schema": "^0.2.0"
+  },
+  "devDependencies": {
+    "@wawjs/ai-core": "^0.4.0",
+    "typescript": "^7.0.2"
+  }
+}
