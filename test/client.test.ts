@@ -52,6 +52,15 @@ describe('AgentClient', () => {
 		);
 	});
 
+	it('lists the models, and null from an agent without GET /v1/models', async () => {
+		const list = { schemaVersion: '0.2', provider: 'ollama', default: 'auto', models: [{ id: 'auto' }, { id: 'gemma3:4b', sizeBytes: 3 }] };
+		const ok = fakeFetch(json(list));
+		expect(await new AgentClient({ url: 'http://h:1', token: 't' }, ok.impl).models()).toEqual(list);
+		expect(ok.calls[0].url).toBe('http://h:1/v1/models');
+		const old = fakeFetch(json({ schemaVersion: '0.2', error: { code: 'not_found', message: 'No route' } }, 404));
+		expect(await new AgentClient({ url: 'http://h:1', token: 't' }, old.impl).models()).toBe(null);
+	});
+
 	it('refuses an agent with an incompatible schema version', async () => {
 		const { impl } = fakeFetch(json({ ...info, schemaVersion: '0.3' }));
 		const client = new AgentClient({ url: 'http://127.0.0.1:5000', token: 't' }, impl);

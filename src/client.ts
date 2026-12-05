@@ -6,6 +6,7 @@ import type {
 	ErrorCode,
 	ErrorResponse,
 	Event,
+	ModelList,
 	Project,
 	ProjectList,
 	SendMessageRequest,
@@ -90,6 +91,19 @@ export class AgentClient {
 	/** GET /v1/info: what the agent is. The first call an app makes. */
 	info(signal?: AbortSignal): Promise<AgentInfo> {
 		return this.json<AgentInfo>('GET', '/v1/info', undefined, signal);
+	}
+
+	/**
+	 * GET /v1/models: the models a new session may ask for (pass one as createSession's model). Null
+	 * when the agent is older and has no such endpoint: offer only AgentInfo.model then.
+	 */
+	async models(signal?: AbortSignal): Promise<ModelList | null> {
+		try {
+			return await this.json<ModelList>('GET', '/v1/models', undefined, signal);
+		} catch (error) {
+			if (error instanceof AgentApiError && error.status === 404) return null;
+			throw error;
+		}
 	}
 
 	/** GET /v1/sessions: the saved sessions, without their messages. */

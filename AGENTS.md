@@ -3,7 +3,7 @@
 `ai-client` is the client side of the agent API in the IT Kamianets AI Framework (AI ITKP): what apps use
 to drive an agent. Plain TypeScript, no framework, no Node-only APIs in `src/` (it runs in browsers).
 
-Status: 0.1.0, for `ai-api-schema` 0.2. Moved out of `ai-constructor-app` (its `feature/agent`) so the
+Status: 0.1.1 (adds `models()`), for `ai-api-schema` 0.2. Moved out of `ai-constructor-app` (its `feature/agent`) so the
 Agent App, the server app, wawCode, openUnity and Electron share one client.
 
 ## Source map

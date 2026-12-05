@@ -38,6 +38,7 @@ for await (const event of agent.sendMessage(session.id, 'Add a red cube')) {
 |---|---|
 | `new AgentClient({ url, token }, fetch?)` | `url`: a full http(s) address, or a path on this site such as `/agents/my-agent` behind the server's nginx. `token`: a string, a function returning one per request, or nothing. |
 | `info()` | `GET /v1/info`. |
+| `models()` | `GET /v1/models`: the models a new session may ask for; `null` from an agent without it. |
 | `listSessions()`, `createSession({ title?, projectId? })`, `getSession(id)`, `updateSession(id, { title?, projectId? })`, `deleteSession(id)` | Sessions. `projectId: null` takes a session out of its project. |
 | `listProjects()`, `createProject({ name, folder? })`, `getProject(id)`, `updateProject(id, { name?, folder? })`, `deleteProject(id)` | Projects (kept by the agent). |
 | `sendMessage(id, text, signal?)` | Streams the turn's events, each checked against the schema. Aborting closes the stream; `cancel(id)` stops the turn on the agent. |
