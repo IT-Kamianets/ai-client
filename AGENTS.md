@@ -26,7 +26,27 @@ Agent App, the server app, wawCode, openUnity and Electron share one client.
 ## Commands and releases
 
 - `npm test` builds `src/` to `dist/` and runs `node --test` on `test/**/*.test.ts`. CI runs it on every push.
-- Published to npm as `@wawjs/ai-client` when the owner asks for a release; no tags or GitHub releases.
+- Published to npm only from the release pull request (see "Pull requests and releases").
+
+## Pull requests and releases (agents open them)
+
+Follow `CONTRIBUTING.md`. The owner reviews and merges; agents never merge a pull request, never merge the release
+pull request and never tag, publish or create a GitHub release by hand. Published to npm as `@wawjs/ai-client` only
+from the release pull request (Changesets, npm trusted publishing over OIDC with provenance).
+
+1. `git switch master && git pull`, then `git switch -c <type>/<topic>` (`fix/`, `feat/`, `docs/`, `chore/`).
+2. Make the change with its tests and docs; run `npm test`.
+3. Write the changeset by hand as `.changeset/<topic>.md` (`'@wawjs/ai-client': patch|minor` and one or two sentences for
+   app developers). `src/`, `package.json`, `README.md`, `AI.md`, `BREAKING.md` and `LICENSE` ship; a change to them needs a changeset, or an empty
+   one (`npx changeset --empty`) when it ships nothing for users. CI, tests and repository docs need none.
+4. Commit in conventional style with a plain message, push the branch, and open the pull request with
+   `gh pr create --base master` and a body that follows `.github/PULL_REQUEST_TEMPLATE.md`. Request a Copilot review.
+5. Watch CI and fix failures on the branch. The Changeset job fails when shipped files changed without a
+   changeset; the Preview job publishes a pkg.pr.new build (never commit its URL).
+6. After the owner merges, the Release workflow opens or updates "chore(release): publish". Check its version bump
+   and `CHANGELOG.md` entry and tell the owner; merging it releases. `CHANGELOG.md` is written by Changesets, never by hand.
+7. Our own `@wawjs/*` packages are `dependencies` with `^` ranges (Changesets raises them, never by hand); framework
+   libraries are `peerDependencies` with a bounded caret range, never `>=`.
 
 ## Writing and commits
 
