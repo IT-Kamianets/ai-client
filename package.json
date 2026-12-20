@@ -1,6 +1,6 @@
 {
   "name": "@wawjs/ai-client",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "The agent API client of the IT Kamianets AI Framework: HTTP, SSE events and the chat transcript model, in plain TypeScript for browsers, Electron and Node.js.",
   "license": "MIT",
   "type": "module",
